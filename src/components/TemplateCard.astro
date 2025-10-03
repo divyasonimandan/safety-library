@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	template: CollectionEntry<"templates">;
+}
+
+const { template } = Astro.props;
+---
+
+<article class="template-card">
+	<a href={`/library/${template.slug}`}>
+		<img
+			src={template.data.coverImage}
+			alt={`Cover image for ${template.data.title}`}
+		/>
+		<div class="content">
+			<h2>{template.data.title}</h2>
+			<p>{template.data.description}</p>
+		</div>
+	</a>
+</article>
+
+<style>
+	.template-card {
+		border: 1px solid #e5e5e5;
+		border-radius: 0.5rem;
+		overflow: hidden;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		transition: box-shadow 0.3s ease;
+	}
+
+	.template-card:hover {
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	}
+
+	.template-card a {
+		display: block;
+		background-color: white;
+		height: 100%;
+		text-decoration: none;
+	}
+
+	.template-card img {
+		width: 100%;
+		height: 12rem;
+		object-fit: cover;
+		padding: 12px;
+	}
+
+	.template-card .content {
+		padding: 1rem;
+	}
+
+	.template-card h2 {
+		font-weight: bold;
+		font-size: 1.125rem;
+		margin: 0 0 0.25rem 0;
+		color: #1f2937;
+	}
+
+	.template-card p {
+		font-size: 0.875rem;
+		color: #4b5563;
+		margin: 0;
+	}
+</style>

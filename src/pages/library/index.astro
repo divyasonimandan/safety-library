@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import TemplateCard from "../../components/TemplateCard.astro";
+
+// Get all templates from the collection
+const templates = await getCollection("templates");
+---
+
+<Layout title="Template Library">
+	<main class="library-page">
+		<div class="header">
+			<h1>Template Library</h1>
+			<p>Browse all our available templates.</p>
+		</div>
+
+		<div class="template-grid">
+			{templates.map((template) => <TemplateCard template={template} />)}
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.library-page {
+		padding: 2rem 1rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.header {
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.header h1 {
+		font-size: 2.5rem;
+		color: #1f2937;
+		margin-bottom: 0.5rem;
+	}
+
+	.header p {
+		font-size: 1.25rem;
+		color: #4b5563;
+	}
+
+	.template-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 2rem;
+	}
+</style>

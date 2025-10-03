@@ -1,22 +1,33 @@
+---
+
+import '../styles/global.css';
+type Props = {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="description" content="Astro description" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
 	</head>
 	<body>
+		<header>
+			<nav>
+				<a href="/">Home</a>
+				<a href="/library">Template Library</a>
+			</nav>
+		</header>
+
 		<slot />
+
+		<footer>
+			<p>&copy; {new Date().getFullYear()} Your Company. All rights reserved.</p>
+		</footer>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

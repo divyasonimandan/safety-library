@@ -1,6 +1,5 @@
 import { defineCollection, z } from "astro:content";
 
-// Define the schema for the templates collection
 const templatesCollection = defineCollection({
 	schema: z.object({
 		title: z.string(),
@@ -11,7 +10,6 @@ const templatesCollection = defineCollection({
 	}),
 });
 
-// Export a single `collections` object to register your collection(s)
 export const collections = {
 	templates: templatesCollection,
 };
