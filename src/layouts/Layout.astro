@@ -1,9 +1,8 @@
 ---
-
-import '../styles/global.css';
+import "../styles/global.css";
 type Props = {
 	title: string;
-}
+};
 
 const { title } = Astro.props;
 ---
@@ -24,10 +23,14 @@ const { title } = Astro.props;
 			</nav>
 		</header>
 
-		<slot />
+		<main data-pagefind-body>
+			<slot />
+		</main>
 
 		<footer>
-			<p>&copy; {new Date().getFullYear()} Your Company. All rights reserved.</p>
+			<p>
+				&copy; {new Date().getFullYear()} Your Company. All rights reserved.
+			</p>
 		</footer>
 	</body>
 </html>

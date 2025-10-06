@@ -8,7 +8,7 @@ const templates = await getCollection("templates");
 ---
 
 <Layout title="Template Library">
-	<main class="library-page">
+	<div class="library-page">
 		<div class="header">
 			<h1>Template Library</h1>
 			<p>Browse all our available templates.</p>
@@ -17,7 +17,7 @@ const templates = await getCollection("templates");
 		<div class="template-grid">
 			{templates.map((template) => <TemplateCard template={template} />)}
 		</div>
-	</main>
+	</div>
 </Layout>
 
 <style>
