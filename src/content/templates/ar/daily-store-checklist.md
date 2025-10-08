@@ -3,7 +3,7 @@ title: "قائمة التحقق اليومية لفتح المتجر"
 description: "قائمة تحقق للموظفين للتأكد من أن المتجر جاهز للفتح."
 category: "Retail"
 author: "Divya"
-coverImage: "/images/retail-store.jpg"
+coverImage: "/assets/retail-store.jpg"
 ---
 
 ## إجراءات الفتح الصباحية

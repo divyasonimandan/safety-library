@@ -3,7 +3,7 @@ title: "Lista de Verificación de Apertura Diaria de la Tienda"
 description: "Una lista de verificación para que los empleados se aseguren de que la tienda esté lista para abrir."
 category: "Retail"
 author: "Divya"
-coverImage: "/images/retail-store.jpg"
+coverImage: "/assets/retail-store.jpg"
 ---
 
 ## Procedimiento de Apertura Matutina

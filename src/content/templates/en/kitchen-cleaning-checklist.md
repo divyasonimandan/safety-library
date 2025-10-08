@@ -3,7 +3,7 @@ title: "Commercial Kitchen Closing Checklist"
 description: "A daily checklist to ensure the kitchen is properly cleaned and shut down at the end of the day."
 category: "Hospitality"
 author: "Head Chef"
-coverImage: "/images/commercial-kitchen.jpg"
+coverImage: "/assets/commercial-kitchen.jpg"
 ---
 
 ## End of Day Cleaning Duties
