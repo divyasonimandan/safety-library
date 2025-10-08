@@ -1,23 +1,6 @@
 ---
 // Import PageFind UI CSS
 import "@pagefind/default-ui/css/ui.css";
-interface Props {
-	t?: (k: string) => any;
-}
-const { t = (s: string) => s } = Astro.props as Props;
-const translations = {
-	placeholder: t("search.placeholder"),
-	clear_search: t("search.clear_search"),
-	load_more: t("search.load_more"),
-	search_label: t("search.search_label"),
-	filters_label: t("search.filters_label"),
-	zero_results: t("search.zero_results"),
-	many_results: t("search.many_results"),
-	one_result: t("search.one_result"),
-	showing_results: t("search.showing_results"),
-	search_suggestion: t("search.search_suggestion"),
-	sub_results_for: t("search.sub_results_for"),
-};
 ---
 
 <div class="search-wrapper">
@@ -25,7 +8,7 @@ const translations = {
 	<div id="results"></div>
 </div>
 
-<script define:vars={{ translations }}>
+<script>
 	// Initialize PageFind UI
 	window.addEventListener("load", async function () {
 		const { PagefindUI } = await import("@pagefind/default-ui");
@@ -33,7 +16,6 @@ const translations = {
 			element: "#search",
 			resetStyles: false, // Prevent PageFind from resetting our custom styles
 			bundlePath: "/pagefind/", // Use the new bundle path
-			i18n: translations,
 		});
 	});
 </script>
