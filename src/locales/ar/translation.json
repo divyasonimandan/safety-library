@@ -30,19 +30,6 @@
 			}
 		]
 	},
-	"search": {
-		"placeholder": "بحث",
-		"clear_search": "مسح",
-		"load_more": "تحميل المزيد من النتائج",
-		"search_label": "ابحث في هذا الموقع",
-		"filters_label": "المرشحات",
-		"zero_results": "لا توجد نتائج لـ [SEARCH_TERM]",
-		"many_results": "[COUNT] نتائج لـ [SEARCH_TERM]",
-		"one_result": "نتيجة [COUNT] لـ [SEARCH_TERM]",
-		"showing_results": "عرض [COUNT] من النتائج",
-		"search_suggestion": "هل تقصد [SEARCH_TERM]؟",
-		"sub_results_for": "نتائج فرعية لـ [SEARCH_TERM]"
-	},
 	"library": {
 		"title": "مكتبة القوالب",
 		"subtitle": "تصفح جميع القوالب المتاحة لدينا.",

@@ -30,19 +30,6 @@
 			}
 		]
 	},
-	"search": {
-		"placeholder": "Buscar",
-		"clear_search": "Limpiar",
-		"load_more": "Cargar más resultados",
-		"search_label": "Buscar en este sitio",
-		"filters_label": "Filtros",
-		"zero_results": "No hay resultados para [SEARCH_TERM]",
-		"many_results": "[COUNT] resultados para [SEARCH_TERM]",
-		"one_result": "[COUNT] resultado para [SEARCH_TERM]",
-		"showing_results": "Mostrando [COUNT] resultados",
-		"search_suggestion": "¿Quisiste decir [SEARCH_TERM]?",
-		"sub_results_for": "Sub-resultados para [SEARCH_TERM]"
-	},
 	"library": {
 		"title": "Biblioteca de Plantillas",
 		"subtitle": "Explora todas nuestras plantillas disponibles.",
