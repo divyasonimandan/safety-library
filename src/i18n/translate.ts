@@ -20,9 +20,16 @@ function get(obj: any, path: Path): any {
 
 export function createT(locale: string | undefined) {
 	const lang: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
-	return function t(path: Path, fallback?: string) {
+	return function t<Value = string>(path: Path, fallback?: Value): Value {
 		const value = get(dictionaries[lang], path);
-		if (value === undefined) return fallback ?? path;
-		return value;
+		if (value === undefined) {
+			if (fallback !== undefined) {
+				return fallback;
+			}
+			return path as unknown as Value;
+		}
+		return value as Value;
 	};
 }
+
+export type TranslateFn = ReturnType<typeof createT>;

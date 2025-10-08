@@ -1,20 +1,30 @@
 ---
+import type { TranslateFn } from "../i18n/translate";
+
 interface Feature {
 	title: string;
 	text: string;
 }
 interface Props {
-	t?: (k: string) => any;
+	t?: TranslateFn;
 }
-const { t = (s: string) => s } = Astro.props as Props;
-const features = (t("features.cards") as any as Feature[]) || [];
+const defaultT: TranslateFn = <Value = string,>(
+	key: string,
+	fallback?: Value
+): Value => (fallback !== undefined ? fallback : (key as unknown as Value));
+const { t = defaultT } = Astro.props as Props;
+const features = t<Feature[]>("features.cards", []);
+const sanitizedFeatures = features.filter(
+	(feature): feature is Feature =>
+		typeof feature?.title === "string" && typeof feature?.text === "string"
+);
 ---
 
 <section class="features">
 	<h2>{t("features.title")}</h2>
 	<div class="features-grid">
 		{
-			features.map((feature) => (
+			sanitizedFeatures.map((feature) => (
 				<div class="feature-card">
 					<h3>{feature.title}</h3>
 					<p>{feature.text}</p>

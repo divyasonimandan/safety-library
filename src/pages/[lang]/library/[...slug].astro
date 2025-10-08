@@ -6,19 +6,13 @@ import {
 	DEFAULT_LOCALE,
 	SUPPORTED_LOCALES,
 } from "../../../i18n/config";
-import { getLocalizedTemplateBySlug } from "../../../i18n/content";
+import {
+	getAvailableTemplateBaseSlugs,
+	getLocalizedTemplateBySlug,
+} from "../../../i18n/content";
 
 export async function getStaticPaths() {
-	const { getCollection } = await import("astro:content");
-	const all = await getCollection("templates");
-	const seen = new Set<string>();
-	const baseSlugs = all
-		.map((e) => e.slug.split("/").slice(1).join("/"))
-		.filter((s) => {
-			if (seen.has(s)) return false;
-			seen.add(s);
-			return true;
-		});
+	const baseSlugs = await getAvailableTemplateBaseSlugs();
 	return baseSlugs.flatMap((base) =>
 		SUPPORTED_LOCALES.map((lang) => ({
 			params: { lang, slug: base },

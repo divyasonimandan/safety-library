@@ -1,17 +1,9 @@
 ---
 import { DEFAULT_LOCALE } from "../../i18n/config";
+import { getAvailableTemplateBaseSlugs } from "../../i18n/content";
 
 export async function getStaticPaths() {
-	const { getCollection } = await import("astro:content");
-	const all = await getCollection("templates");
-	const seen = new Set<string>();
-	const baseSlugs = all
-		.map((entry) => entry.slug.split("/").slice(1).join("/"))
-		.filter((slug) => {
-			if (seen.has(slug)) return false;
-			seen.add(slug);
-			return true;
-		});
+	const baseSlugs = await getAvailableTemplateBaseSlugs();
 
 	return baseSlugs.map((base) => ({
 		params: { slug: base },

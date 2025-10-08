@@ -1,11 +1,16 @@
 ---
 import { DEFAULT_LOCALE, isLocale } from "../i18n/config";
+import type { TranslateFn } from "../i18n/translate";
 
 interface Props {
-	t?: (k: string) => any;
+	t?: TranslateFn;
 	lang?: string;
 }
-const { t = (s: string) => s, lang } = Astro.props as Props;
+const defaultT: TranslateFn = <Value = string,>(
+	key: string,
+	fallback?: Value
+): Value => (fallback !== undefined ? fallback : (key as unknown as Value));
+const { t = defaultT, lang } = Astro.props as Props;
 const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
 const libraryHref = `/${locale}/library`;
 ---

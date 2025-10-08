@@ -9,13 +9,17 @@ import "@pagefind/default-ui/css/ui.css";
 </div>
 
 <script>
-	// Initialize PageFind UI
-	window.addEventListener("load", async function () {
+	// Initialize PageFind UI once the page is ready and the container is empty
+	window.addEventListener("load", async () => {
+		const container = document.querySelector<HTMLDivElement>("#search");
+		if (!container || container.childElementCount > 0) {
+			return;
+		}
 		const { PagefindUI } = await import("@pagefind/default-ui");
 		new PagefindUI({
 			element: "#search",
-			resetStyles: false, // Prevent PageFind from resetting our custom styles
-			bundlePath: "/pagefind/", // Use the new bundle path
+			resetStyles: false,
+			bundlePath: "/pagefind/",
 		});
 	});
 </script>
