@@ -1,15 +1,22 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { DEFAULT_LOCALE, isLocale } from "../i18n/config";
 
 interface Props {
 	template: CollectionEntry<"templates">;
+	lang?: string;
 }
 
-const { template } = Astro.props;
+const { template, lang } = Astro.props as Props;
+const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const [, ...slugParts] = template.slug.split("/");
+const localizedSlug =
+	slugParts.length > 0 ? slugParts.join("/") : template.slug;
+const href = `/${locale}/library/${localizedSlug}`.replace(/\/+/g, "/");
 ---
 
 <article class="template-card">
-	<a href={`/library/${template.slug}`}>
+	<a href={href}>
 		<img
 			src={template.data.coverImage}
 			alt={`Cover image for ${template.data.title}`}

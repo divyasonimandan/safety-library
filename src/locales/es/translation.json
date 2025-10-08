@@ -1,0 +1,52 @@
+{
+	"hero": {
+		"title": "Encuentra la Lista de Verificación Perfecta, al Instante",
+		"subtitle": "Navega por nuestra biblioteca de plantillas revisadas por profesionales para cualquier industria. Listas para usar, gratis para siempre.",
+		"button": "Explorar Plantillas"
+	},
+	"nav": {
+		"home": "Inicio",
+		"library": "Biblioteca de Plantillas",
+		"change_language": "Idioma"
+	},
+	"page": {
+		"title": "Página de Inicio de la Biblioteca de Plantillas",
+		"description": "Una biblioteca de listas de verificación y plantillas de seguridad."
+	},
+	"features": {
+		"title": "¿Por qué usar nuestra biblioteca?",
+		"cards": [
+			{
+				"title": "Categorías Diversas",
+				"text": "Encuentra plantillas para cualquier industria, desde comercio minorista y hotelería hasta construcción y seguridad."
+			},
+			{
+				"title": "Fácil de Usar",
+				"text": "Todas las plantillas están en un formato simple y legible que puedes usar de inmediato."
+			},
+			{
+				"title": "Gratis y Accesible",
+				"text": "Acceso completamente gratuito, sin necesidad de registrarse. Simplemente navega y encuentra lo que necesitas."
+			}
+		]
+	},
+	"search": {
+		"placeholder": "Buscar",
+		"clear_search": "Limpiar",
+		"load_more": "Cargar más resultados",
+		"search_label": "Buscar en este sitio",
+		"filters_label": "Filtros",
+		"zero_results": "No hay resultados para [SEARCH_TERM]",
+		"many_results": "[COUNT] resultados para [SEARCH_TERM]",
+		"one_result": "[COUNT] resultado para [SEARCH_TERM]",
+		"showing_results": "Mostrando [COUNT] resultados",
+		"search_suggestion": "¿Quisiste decir [SEARCH_TERM]?",
+		"sub_results_for": "Sub-resultados para [SEARCH_TERM]"
+	},
+	"library": {
+		"title": "Biblioteca de Plantillas",
+		"subtitle": "Explora todas nuestras plantillas disponibles.",
+		"category": "Categoría",
+		"empty": "Todavía no hay plantillas disponibles en este idioma."
+	}
+}

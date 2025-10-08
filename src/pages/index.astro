@@ -1,12 +1,13 @@
 ---
+import { DEFAULT_LOCALE } from "../i18n/config";
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
-import Features from "../components/Features.astro";
-import Search from "../components/Search.astro";
 ---
 
-<Layout title="Template Library Homepage">
-	<Hero />
-	<Search />
-	<Features />
-</Layout>
+<html>
+	<head>
+		<meta http-equiv="refresh" content={`0; url='/${DEFAULT_LOCALE}/'`} />
+	</head>
+	<body>
+		<p>Redirecting...</p>
+	</body>
+</html>

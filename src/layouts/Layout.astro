@@ -1,25 +1,75 @@
 ---
 import "../styles/global.css";
+import {
+	DEFAULT_LOCALE,
+	direction,
+	isLocale,
+	SUPPORTED_LOCALES,
+} from "../i18n/config";
+import { createT } from "../i18n/translate";
+
 type Props = {
 	title: string;
+	description: string;
+	lang?: string;
+	dir?: string;
 };
 
-const { title } = Astro.props;
+const {
+	title,
+	description,
+	lang: rawLang,
+	dir: explicitDir,
+} = Astro.props as Props;
+const lang = isLocale(rawLang) ? rawLang : DEFAULT_LOCALE;
+const dir = explicitDir ?? direction(lang);
+const t = createT(lang);
+const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+
+if (!isLocale(pathSegments[0])) {
+	pathSegments.unshift(lang);
+}
+
+function translatePath(targetLang: string) {
+	const segments = [...pathSegments];
+	segments[0] = targetLang;
+	let newPath = `/${segments.join("/")}`;
+	if (Astro.url.pathname.endsWith("/")) {
+		newPath = newPath.replace(/\/?$/, "/");
+	}
+	return newPath;
+}
+
+function localizedPath(path: string) {
+	// All routed pages now live under /:lang/ prefix except root redirect.
+	if (!path.startsWith("/")) path = "/" + path;
+	return `/${lang}${path}`.replace(/\/+/g, "/");
+}
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Astro description" />
+		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<title>{title}</title>
 	</head>
 	<body>
 		<header>
 			<nav>
-				<a href="/">Home</a>
-				<a href="/library">Template Library</a>
+				<a href={localizedPath("/")}>{t("nav.home")}</a>
+				<a href={localizedPath("/library")}>{t("nav.library")}</a>
+				<ul class="language-switcher">
+					<li>{t("nav.change_language")}:</li>
+					{
+						SUPPORTED_LOCALES.map((locale) => (
+							<li class={locale === lang ? "active" : undefined}>
+								<a href={translatePath(locale)}>{locale.toUpperCase()}</a>
+							</li>
+						))
+					}
+				</ul>
 			</nav>
 		</header>
 
@@ -34,3 +84,55 @@ const { title } = Astro.props;
 		</footer>
 	</body>
 </html>
+
+<style>
+	header {
+		background: #f8f9fa;
+		border-bottom: 1px solid #e5e7eb;
+	}
+
+	header nav {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 1rem;
+		flex-wrap: wrap;
+	}
+
+	header nav a {
+		color: #1f2937;
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	header nav a:hover {
+		text-decoration: underline;
+	}
+
+	.language-switcher {
+		list-style: none;
+		display: flex;
+		gap: 0.75rem;
+		margin: 0;
+		margin-left: auto;
+		padding: 0;
+		align-items: center;
+	}
+
+	.language-switcher li {
+		font-size: 0.875rem;
+		text-transform: uppercase;
+	}
+
+	.language-switcher li:first-child {
+		text-transform: none;
+		font-weight: 600;
+	}
+
+	.language-switcher li.active a {
+		font-weight: 700;
+		text-decoration: underline;
+	}
+</style>

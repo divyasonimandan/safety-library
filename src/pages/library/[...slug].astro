@@ -1,29 +1,33 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import { DEFAULT_LOCALE } from "../../i18n/config";
 
 export async function getStaticPaths() {
-	const templates = await getCollection("templates");
+	const { getCollection } = await import("astro:content");
+	const all = await getCollection("templates");
+	const seen = new Set<string>();
+	const baseSlugs = all
+		.map((entry) => entry.slug.split("/").slice(1).join("/"))
+		.filter((slug) => {
+			if (seen.has(slug)) return false;
+			seen.add(slug);
+			return true;
+		});
 
-	return templates.map((entry) => ({
-		params: { slug: entry.slug },
-		props: { entry },
+	return baseSlugs.map((base) => ({
+		params: { slug: base },
 	}));
 }
 
-const { entry } = Astro.props;
-
-const { Content } = await entry.render();
+const slugParam = Astro.params.slug ?? "";
+const redirectSlug = Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+const target = `/${DEFAULT_LOCALE}/library/${redirectSlug}`;
 ---
 
-<Layout title={entry.data.title}>
-	<main>
-		<article>
-			<h1>{entry.data.title}</h1>
-			<p><em>Category: {entry.data.category}</em></p>
-			<hr />
-
-			<Content />
-		</article>
-	</main>
-</Layout>
+<html>
+	<head>
+		<meta http-equiv="refresh" content={`0; url='${target}'`} />
+	</head>
+	<body>
+		<p>Redirecting...</p>
+	</body>
+</html>

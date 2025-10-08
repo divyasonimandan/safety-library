@@ -1,27 +1,26 @@
+---
+interface Feature {
+	title: string;
+	text: string;
+}
+interface Props {
+	t?: (k: string) => any;
+}
+const { t = (s: string) => s } = Astro.props as Props;
+const features = (t("features.cards") as any as Feature[]) || [];
+---
+
 <section class="features">
-	<h2>Why Use Our Library?</h2>
+	<h2>{t("features.title")}</h2>
 	<div class="features-grid">
-		<div class="feature-card">
-			<h3>Diverse Categories</h3>
-			<p>
-				Find templates for any industry, from retail and hospitality to
-				construction and safety.
-			</p>
-		</div>
-		<div class="feature-card">
-			<h3>Easy to Use</h3>
-			<p>
-				All templates are in a simple, readable format that you can use
-				immediately.
-			</p>
-		</div>
-		<div class="feature-card">
-			<h3>Free and Accessible</h3>
-			<p>
-				Completely free to access, with no sign-up required. Just browse and
-				find what you need.
-			</p>
-		</div>
+		{
+			features.map((feature) => (
+				<div class="feature-card">
+					<h3>{feature.title}</h3>
+					<p>{feature.text}</p>
+				</div>
+			))
+		}
 	</div>
 </section>
 

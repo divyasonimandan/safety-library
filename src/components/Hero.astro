@@ -1,11 +1,22 @@
+---
+import { DEFAULT_LOCALE, isLocale } from "../i18n/config";
+
+interface Props {
+	t?: (k: string) => any;
+	lang?: string;
+}
+const { t = (s: string) => s, lang } = Astro.props as Props;
+const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const libraryHref = `/${locale}/library`;
+---
+
 <section class="hero">
 	<div class="container">
-		<h1>Find the Perfect Checklist, Instantly</h1>
+		<h1>{t("hero.title")}</h1>
 		<p>
-			Browse our library of professionally-vetted templates for any industry.
-			Ready to use, free forever.
+			{t("hero.subtitle")}
 		</p>
-		<a href="/library" class="cta-button"> Browse Templates </a>
+		<a href={libraryHref} class="cta-button"> {t("hero.button")} </a>
 	</div>
 </section>
 

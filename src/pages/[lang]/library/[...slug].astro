@@ -1,0 +1,53 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { createT } from "../../../i18n/translate";
+import {
+	isLocale,
+	DEFAULT_LOCALE,
+	SUPPORTED_LOCALES,
+} from "../../../i18n/config";
+import { getLocalizedTemplateBySlug } from "../../../i18n/content";
+
+export async function getStaticPaths() {
+	const { getCollection } = await import("astro:content");
+	const all = await getCollection("templates");
+	const seen = new Set<string>();
+	const baseSlugs = all
+		.map((e) => e.slug.split("/").slice(1).join("/"))
+		.filter((s) => {
+			if (seen.has(s)) return false;
+			seen.add(s);
+			return true;
+		});
+	return baseSlugs.flatMap((base) =>
+		SUPPORTED_LOCALES.map((lang) => ({
+			params: { lang, slug: base },
+			props: { lang, base },
+		}))
+	);
+}
+
+const { lang, slug: base } = Astro.params;
+const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const t = createT(locale);
+const entry = await getLocalizedTemplateBySlug(locale, base!);
+if (!entry) {
+	throw new Error("Template not found");
+}
+const { Content } = await entry.render();
+---
+
+<Layout
+	title={entry.data.title}
+	description={entry.data.description}
+	lang={locale}
+>
+	<main>
+		<article>
+			<h1>{entry.data.title}</h1>
+			<p><em>{t("library.category")}: {entry.data.category}</em></p>
+			<hr />
+			<Content />
+		</article>
+	</main>
+</Layout>
