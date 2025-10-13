@@ -1,11 +1,13 @@
 ---
-import { DEFAULT_LOCALE } from "../i18n/config";
-import Layout from "../layouts/Layout.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
 ---
 
 <html>
 	<head>
-		<meta http-equiv="refresh" content={`0; url='/${DEFAULT_LOCALE}/'`} />
+		<meta
+			http-equiv="refresh"
+			content={`0; url='${getRelativeLocaleUrl("en")}'`}
+		/>
 	</head>
 	<body>
 		<p>Redirecting...</p>

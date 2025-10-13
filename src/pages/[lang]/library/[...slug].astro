@@ -2,19 +2,15 @@
 import Layout from "../../../layouts/Layout.astro";
 import { createT } from "../../../i18n/translate";
 import {
-	isLocale,
-	DEFAULT_LOCALE,
-	SUPPORTED_LOCALES,
-} from "../../../i18n/config";
-import {
 	getAvailableTemplateBaseSlugs,
 	getLocalizedTemplateBySlug,
 } from "../../../i18n/content";
 
 export async function getStaticPaths() {
 	const baseSlugs = await getAvailableTemplateBaseSlugs();
+	const locales = ["en", "es", "ar"];
 	return baseSlugs.flatMap((base) =>
-		SUPPORTED_LOCALES.map((lang) => ({
+		locales.map((lang) => ({
 			params: { lang, slug: base },
 			props: { lang, base },
 		}))
@@ -22,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { lang, slug: base } = Astro.params;
-const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const locale = Astro.currentLocale || "en";
 const t = createT(locale);
 const entry = await getLocalizedTemplateBySlug(locale, base!);
 if (!entry) {
