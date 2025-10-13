@@ -46,6 +46,12 @@ function translatePath(targetLang: string) {
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<title>{title}</title>
+
+		<!-- Privacy-friendly analytics by Plausible -->
+		<script
+			defer
+			data-domain="safety-library.vercel.app"
+			src="https://plausible.io/js/script.js"></script>
 	</head>
 	<body>
 		<header>
@@ -101,6 +107,21 @@ function translatePath(targetLang: string) {
 
 	header nav a:hover {
 		text-decoration: underline;
+	}
+
+	html,
+	body {
+		min-height: 100vh;
+		margin: 0;
+	}
+
+	body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	main {
+		flex: 1;
 	}
 
 	.language-switcher {
