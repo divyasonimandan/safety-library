@@ -1,12 +1,11 @@
 ---
 import "../styles/global.css";
-import {
-	DEFAULT_LOCALE,
-	direction,
-	isLocale,
-	SUPPORTED_LOCALES,
-} from "../i18n/config";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { direction } from "../i18n/config";
 import { createT } from "../i18n/translate";
+
+// Define locales (matches astro.config.js)
+const LOCALES = ["en", "es", "ar"] as const;
 
 type Props = {
 	title: string;
@@ -21,29 +20,22 @@ const {
 	lang: rawLang,
 	dir: explicitDir,
 } = Astro.props as Props;
-const lang = isLocale(rawLang) ? rawLang : DEFAULT_LOCALE;
+const lang = Astro.currentLocale || rawLang || "en";
 const dir = explicitDir ?? direction(lang);
 const t = createT(lang);
-const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
 
-if (!isLocale(pathSegments[0])) {
-	pathSegments.unshift(lang);
+// Extract the path after the locale prefix for language switching
+function getPathWithoutLocale() {
+	const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+	if (LOCALES.includes(pathSegments[0] as any)) {
+		return pathSegments.slice(1).join("/");
+	}
+	return pathSegments.join("/");
 }
 
 function translatePath(targetLang: string) {
-	const segments = [...pathSegments];
-	segments[0] = targetLang;
-	let newPath = `/${segments.join("/")}`;
-	if (Astro.url.pathname.endsWith("/")) {
-		newPath = newPath.replace(/\/?$/, "/");
-	}
-	return newPath;
-}
-
-function localizedPath(path: string) {
-	// All routed pages now live under /:lang/ prefix except root redirect.
-	if (!path.startsWith("/")) path = "/" + path;
-	return `/${lang}${path}`.replace(/\/+/g, "/");
+	const pathAfterLocale = getPathWithoutLocale();
+	return getRelativeLocaleUrl(targetLang, pathAfterLocale);
 }
 ---
 
@@ -54,16 +46,22 @@ function localizedPath(path: string) {
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<title>{title}</title>
+
+		<!-- Privacy-friendly analytics by Plausible -->
+		<script
+			defer
+			data-domain="safety-library.vercel.app"
+			src="https://plausible.io/js/script.js"></script>
 	</head>
 	<body>
 		<header>
 			<nav>
-				<a href={localizedPath("/")}>{t("nav.home")}</a>
-				<a href={localizedPath("/library")}>{t("nav.library")}</a>
+				<a href={getRelativeLocaleUrl(lang, "")}>{t("nav.home")}</a>
+				<a href={getRelativeLocaleUrl(lang, "library")}>{t("nav.library")}</a>
 				<ul class="language-switcher">
 					<li>{t("nav.change_language")}:</li>
 					{
-						SUPPORTED_LOCALES.map((locale) => (
+						LOCALES.map((locale) => (
 							<li class={locale === lang ? "active" : undefined}>
 								<a href={translatePath(locale)}>{locale.toUpperCase()}</a>
 							</li>
@@ -109,6 +107,21 @@ function localizedPath(path: string) {
 
 	header nav a:hover {
 		text-decoration: underline;
+	}
+
+	html,
+	body {
+		min-height: 100vh;
+		margin: 0;
+	}
+
+	body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	main {
+		flex: 1;
 	}
 
 	.language-switcher {

@@ -1,6 +1,6 @@
 ---
-import { DEFAULT_LOCALE } from "../../i18n/config";
-const target = `/${DEFAULT_LOCALE}/library/`;
+import { getRelativeLocaleUrl } from "astro:i18n";
+const target = getRelativeLocaleUrl("en", "library");
 ---
 
 <html>

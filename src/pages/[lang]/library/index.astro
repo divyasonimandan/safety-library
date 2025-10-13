@@ -2,22 +2,19 @@
 import Layout from "../../../layouts/Layout.astro";
 import TemplateCard from "../../../components/TemplateCard.astro";
 import { createT } from "../../../i18n/translate";
-import {
-	DEFAULT_LOCALE,
-	direction,
-	isLocale,
-	SUPPORTED_LOCALES,
-} from "../../../i18n/config";
+import { direction } from "../../../i18n/config";
 import { getLocalizedTemplates } from "../../../i18n/content";
 
-export async function getStaticPaths() {
-	return SUPPORTED_LOCALES.map((lang) => ({
-		params: { lang },
-	}));
+export function getStaticPaths() {
+	return [
+		{ params: { lang: "en" } },
+		{ params: { lang: "es" } },
+		{ params: { lang: "ar" } },
+	];
 }
 
 const { lang } = Astro.params;
-const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const locale = Astro.currentLocale || "en";
 const t = createT(locale);
 const templates = await getLocalizedTemplates(locale);
 ---

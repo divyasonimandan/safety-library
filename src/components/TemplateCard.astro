@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { DEFAULT_LOCALE, isLocale } from "../i18n/config";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 interface Props {
 	template: CollectionEntry<"templates">;
@@ -8,11 +8,11 @@ interface Props {
 }
 
 const { template, lang } = Astro.props as Props;
-const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+const locale = lang || Astro.currentLocale || "en";
 const [, ...slugParts] = template.slug.split("/");
 const localizedSlug =
 	slugParts.length > 0 ? slugParts.join("/") : template.slug;
-const href = `/${locale}/library/${localizedSlug}`.replace(/\/+/g, "/");
+const href = getRelativeLocaleUrl(locale, `library/${localizedSlug}`);
 ---
 
 <article class="template-card">

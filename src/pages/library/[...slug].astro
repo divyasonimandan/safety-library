@@ -1,5 +1,5 @@
 ---
-import { DEFAULT_LOCALE } from "../../i18n/config";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { getAvailableTemplateBaseSlugs } from "../../i18n/content";
 
 export async function getStaticPaths() {
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const slugParam = Astro.params.slug ?? "";
 const redirectSlug = Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
-const target = `/${DEFAULT_LOCALE}/library/${redirectSlug}`;
+const target = getRelativeLocaleUrl("en", `library/${redirectSlug}`);
 ---
 
 <html>
