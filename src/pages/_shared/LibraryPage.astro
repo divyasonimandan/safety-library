@@ -1,20 +1,16 @@
 ---
-import Layout from "../../../layouts/Layout.astro";
-import TemplateCard from "../../../components/TemplateCard.astro";
-import { createT } from "../../../i18n/translate";
-import { direction } from "../../../i18n/config";
-import { getLocalizedTemplates } from "../../../i18n/content";
+import Layout from "../../layouts/Layout.astro";
+import TemplateCard from "../../components/TemplateCard.astro";
+import { createT } from "../../i18n/translate";
+import { DEFAULT_LOCALE, direction, isLocale } from "../../i18n/config";
+import { getLocalizedTemplates } from "../../i18n/content";
 
-export function getStaticPaths() {
-	return [
-		{ params: { lang: "en" } },
-		{ params: { lang: "es" } },
-		{ params: { lang: "ar" } },
-	];
+interface Props {
+	locale?: string;
 }
 
-const { lang } = Astro.params;
-const locale = Astro.currentLocale || "en";
+const { locale: inputLocale } = Astro.props as Props;
+const locale = isLocale(inputLocale) ? inputLocale : DEFAULT_LOCALE;
 const t = createT(locale);
 const templates = await getLocalizedTemplates(locale);
 ---

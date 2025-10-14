@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { createT } from "../../i18n/translate";
+import { DEFAULT_LOCALE, direction, isLocale } from "../../i18n/config";
+import { getLocalizedTemplateBySlug } from "../../i18n/content";
+
+interface Props {
+	locale?: string;
+	baseSlug: string;
+}
+
+const { locale: inputLocale, baseSlug } = Astro.props as Props;
+const locale = isLocale(inputLocale) ? inputLocale : DEFAULT_LOCALE;
+const t = createT(locale);
+const entry = await getLocalizedTemplateBySlug(locale, baseSlug);
+
+if (!entry) {
+	throw new Error("Template not found");
+}
+
+const { Content } = await entry.render();
+---
+
+<Layout
+	title={entry.data.title}
+	description={entry.data.description}
+	lang={locale}
+	dir={direction(locale)}
+>
+	<main>
+		<article>
+			<h1>{entry.data.title}</h1>
+			<p><em>{t("library.category")}: {entry.data.category}</em></p>
+			<hr />
+			<Content />
+		</article>
+	</main>
+</Layout>

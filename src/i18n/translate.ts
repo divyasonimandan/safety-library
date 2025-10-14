@@ -1,6 +1,5 @@
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./config";
 
-// Eager static imports so bundler can tree-shake
 import en from "../locales/en/translation.json";
 import es from "../locales/es/translation.json";
 import ar from "../locales/ar/translation.json";

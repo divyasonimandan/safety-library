@@ -1,15 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
----
 
-<html>
-	<head>
-		<meta
-			http-equiv="refresh"
-			content={`0; url='${getRelativeLocaleUrl("en")}'`}
-		/>
-	</head>
-	<body>
-		<p>Redirecting...</p>
-	</body>
-</html>
+const target = getRelativeLocaleUrl("en");
+
+return Astro.redirect(target);
+---

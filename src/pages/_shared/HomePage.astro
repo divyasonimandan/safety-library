@@ -4,18 +4,14 @@ import Hero from "../../components/Hero.astro";
 import Features from "../../components/Features.astro";
 import Search from "../../components/Search.astro";
 import { createT } from "../../i18n/translate";
-import { direction } from "../../i18n/config";
+import { DEFAULT_LOCALE, direction, isLocale } from "../../i18n/config";
 
-export function getStaticPaths() {
-	return [
-		{ params: { lang: "en" } },
-		{ params: { lang: "es" } },
-		{ params: { lang: "ar" } },
-	];
+interface Props {
+	locale?: string;
 }
 
-const { lang } = Astro.params;
-const locale = Astro.currentLocale || "en";
+const { locale: inputLocale } = Astro.props as Props;
+const locale = isLocale(inputLocale) ? inputLocale : DEFAULT_LOCALE;
 const t = createT(locale);
 ---
 
