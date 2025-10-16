@@ -4,13 +4,15 @@
 	"version": "0.0.1",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "astro build && pagefind --site dist",
+		"build": "astro build && node scripts/run-pagefind.mjs",
 		"preview": "astro preview",
 		"astro": "astro"
 	},
 	"dependencies": {
+		"@astrojs/node": "^9.5.0",
 		"@pagefind/default-ui": "^1.4.0",
-		"astro": "^5.14.1"
+		"astro": "^5.14.1",
+		"jsonwebtoken": "^9.0.2"
 	},
 	"devDependencies": {
 		"pagefind": "^1.4.0"

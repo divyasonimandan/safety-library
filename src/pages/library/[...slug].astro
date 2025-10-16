@@ -2,6 +2,8 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getAvailableTemplateBaseSlugs } from "../../i18n/content";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
 	const baseSlugs = await getAvailableTemplateBaseSlugs();
 

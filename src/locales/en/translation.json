@@ -34,6 +34,19 @@
 		"title": "Template Library",
 		"subtitle": "Browse all our available templates.",
 		"category": "Category",
-		"empty": "No templates are available in this language yet."
+		"empty": "No templates are available in this language yet.",
+		"cta": {
+			"use_button": "Use it",
+			"modal_title": "Get this template",
+			"modal_body": "Enter your email once and we'll remember it the next time you use a template.",
+			"email_label": "Work email",
+			"email_placeholder": "you@example.com",
+			"submit": "Continue to sign in",
+			"cancel": "Cancel",
+			"error_required": "Please enter a valid email address.",
+			"error_server": "We couldn't start the session. Please try again.",
+			"status_redirecting": "Redirecting you to the sign-in page...",
+			"signed_in_as": "Signed in as"
+		}
 	}
 }

@@ -34,6 +34,19 @@
 		"title": "Biblioteca de Plantillas",
 		"subtitle": "Explora todas nuestras plantillas disponibles.",
 		"category": "Categoría",
-		"empty": "Todavía no hay plantillas disponibles en este idioma."
+		"empty": "Todavía no hay plantillas disponibles en este idioma.",
+		"cta": {
+			"use_button": "Usar plantilla",
+			"modal_title": "Obtener esta plantilla",
+			"modal_body": "Introduce tu correo una sola vez y lo recordaremos la próxima vez que uses una plantilla.",
+			"email_label": "Correo de trabajo",
+			"email_placeholder": "tu@ejemplo.com",
+			"submit": "Continuar para iniciar sesión",
+			"cancel": "Cancelar",
+			"error_required": "Por favor introduce un correo electrónico válido.",
+			"error_server": "No pudimos iniciar la sesión. Inténtalo de nuevo.",
+			"status_redirecting": "Redirigiéndote a la página de inicio de sesión...",
+			"signed_in_as": "Conectado como"
+		}
 	}
 }

@@ -2,6 +2,8 @@
 import TemplatePage from "../../_shared/TemplatePage.astro";
 import { getAvailableTemplateBaseSlugs } from "../../../i18n/content";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
 	const baseSlugs = await getAvailableTemplateBaseSlugs();
 

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { createT } from "../i18n/translate";
 
 interface Props {
 	template: CollectionEntry<"templates">;
@@ -9,14 +10,28 @@ interface Props {
 
 const { template, lang } = Astro.props as Props;
 const locale = lang || Astro.currentLocale || "en";
+const t = createT(locale);
 const [, ...slugParts] = template.slug.split("/");
 const localizedSlug =
 	slugParts.length > 0 ? slugParts.join("/") : template.slug;
 const href = getRelativeLocaleUrl(locale, `library/${localizedSlug}`);
+const translations = {
+	modalTitle: t("library.cta.modal_title"),
+	modalBody: t("library.cta.modal_body"),
+	emailLabel: t("library.cta.email_label"),
+	emailPlaceholder: t("library.cta.email_placeholder"),
+	submit: t("library.cta.submit"),
+	cancel: t("library.cta.cancel"),
+	errorRequired: t("library.cta.error_required"),
+	errorServer: t("library.cta.error_server"),
+	statusRedirecting: t("library.cta.status_redirecting"),
+	signedInAs: t("library.cta.signed_in_as"),
+	useButton: t("library.cta.use_button"),
+};
 ---
 
 <article class="template-card">
-	<a href={href}>
+	<a class="template-link" href={href}>
 		<img
 			src={template.data.coverImage}
 			alt={`Cover image for ${template.data.title}`}
@@ -26,10 +41,250 @@ const href = getRelativeLocaleUrl(locale, `library/${localizedSlug}`);
 			<p>{template.data.description}</p>
 		</div>
 	</a>
+	<div class="actions">
+		<button
+			type="button"
+			class="use-template-button"
+			data-use-template
+			data-template-slug={localizedSlug}
+			data-template-locale={locale}
+			data-return-path={href}
+		>
+			{translations.useButton}
+		</button>
+		<p class="session-indicator" data-session-indicator hidden>
+			<span class="session-indicator-label" data-session-label>
+				{translations.signedInAs}
+			</span>
+			<span class="session-indicator-value" data-session-email></span>
+		</p>
+	</div>
 </article>
+
+<script is:inline data-translations={JSON.stringify(translations)}>
+	(function initUseTemplate() {
+		if (typeof window === "undefined") return;
+		if (window.__useTemplateInitialized) return;
+		const script = document.currentScript;
+		const parsedTranslations = (() => {
+			if (!script) return {};
+			const raw = script.getAttribute("data-translations");
+			script.removeAttribute("data-translations");
+			if (!raw) return {};
+			try {
+				return JSON.parse(raw);
+			} catch (error) {
+				console.warn("Unable to parse translations", error);
+				return {};
+			}
+		})();
+		const translations =
+			window.__useTemplateTranslations || parsedTranslations || {};
+		if (!window.__useTemplateTranslations) {
+			window.__useTemplateTranslations = translations;
+		}
+		window.__useTemplateInitialized = true;
+
+		const state = {
+			authenticated: false,
+			email: null,
+			isRedirecting: false,
+		};
+
+		const modalId = "use-template-modal";
+		let currentContext = null;
+
+		function ensureModal() {
+			let modal = document.getElementById(modalId);
+			if (modal) return modal;
+
+			modal = document.createElement("div");
+			modal.id = modalId;
+			modal.className = "use-template-modal";
+			modal.innerHTML = `
+				<div class="use-template-modal__backdrop" data-close-modal></div>
+				<div class="use-template-modal__dialog" role="dialog" aria-modal="true">
+					<button class="use-template-modal__close" type="button" data-close-modal aria-label="${translations.cancel}">×</button>
+					<h2>${translations.modalTitle}</h2>
+					<p>${translations.modalBody}</p>
+					<form class="use-template-modal__form">
+						<label>
+							<span>${translations.emailLabel}</span>
+							<input type="email" name="email" required placeholder="${translations.emailPlaceholder}" autocomplete="email" />
+						</label>
+						<p class="use-template-modal__error" data-modal-error hidden></p>
+						<div class="use-template-modal__actions">
+							<button type="submit" class="use-template-modal__submit">${translations.submit}</button>
+							<button type="button" class="use-template-modal__cancel" data-close-modal>${translations.cancel}</button>
+						</div>
+					</form>
+				</div>`;
+			document.body.appendChild(modal);
+			return modal;
+		}
+
+		const modalElement = ensureModal();
+		const form = modalElement.querySelector("form");
+		const errorEl = modalElement.querySelector("[data-modal-error]");
+		const emailInput = modalElement.querySelector("input[name=email]");
+		const closeButtons = modalElement.querySelectorAll("[data-close-modal]");
+
+		function hideError() {
+			if (!(errorEl instanceof HTMLElement)) return;
+			errorEl.setAttribute("hidden", "true");
+			errorEl.textContent = "";
+		}
+
+		function showError(message) {
+			if (!(errorEl instanceof HTMLElement)) return;
+			errorEl.textContent = message;
+			errorEl.removeAttribute("hidden");
+		}
+
+		closeButtons.forEach((btn) =>
+			btn.addEventListener("click", () => {
+				modalElement.classList.remove("is-visible");
+				hideError();
+				currentContext = null;
+			})
+		);
+
+		form?.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			if (!currentContext) return;
+			const formData = new FormData(form);
+			const email = String(formData.get("email") || "").trim();
+			if (!email) {
+				showError(translations.errorRequired);
+				return;
+			}
+
+			await startRedirect({ ...currentContext, email });
+		});
+
+		async function refreshSession() {
+			try {
+				const response = await fetch("/api/auth/session", {
+					method: "GET",
+					credentials: "include",
+				});
+				if (!response.ok) throw new Error("Session check failed");
+				const body = await response.json();
+				state.authenticated = Boolean(body.authenticated);
+				state.email = body.email || null;
+				updateSessionIndicators();
+			} catch (error) {
+				console.warn("Unable to verify session", error);
+			}
+		}
+
+		function updateSessionIndicators() {
+			document.querySelectorAll("[data-session-indicator]").forEach((node) => {
+				if (!(node instanceof HTMLElement)) return;
+				const emailNode = node.querySelector("[data-session-email]");
+				const labelNode = node.querySelector("[data-session-label]");
+				if (!state.authenticated || !state.email) {
+					node.setAttribute("hidden", "true");
+					if (emailNode) emailNode.textContent = "";
+					return;
+				}
+
+				node.removeAttribute("hidden");
+				if (labelNode) labelNode.textContent = translations.signedInAs;
+				if (emailNode) emailNode.textContent = state.email;
+			});
+		}
+
+		async function startRedirect(params) {
+			const buttons = document.querySelectorAll(
+				`[data-use-template][data-template-slug="${params.templateSlug}"]`
+			);
+			buttons.forEach((btn) => {
+				if (btn instanceof HTMLButtonElement) {
+					btn.dataset.loading = "true";
+					btn.disabled = true;
+					btn.setAttribute("aria-busy", "true");
+				}
+			});
+
+			try {
+				const response = await fetch("/api/auth/start", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					credentials: "include",
+					body: JSON.stringify(params),
+				});
+
+				if (!response.ok) {
+					if (response.status === 400) {
+						const result = await response.json().catch(() => ({}));
+						throw new Error(result.error || translations.errorServer);
+					}
+					throw new Error(translations.errorServer);
+				}
+
+				const { redirectUrl } = await response.json();
+				state.isRedirecting = true;
+				showStatus(translations.statusRedirecting);
+				window.location.href = redirectUrl;
+			} catch (error) {
+				console.error(error);
+				showError(
+					error instanceof Error ? error.message : translations.errorServer
+				);
+			} finally {
+				buttons.forEach((btn) => {
+					if (btn instanceof HTMLButtonElement) {
+						delete btn.dataset.loading;
+						btn.disabled = false;
+						btn.removeAttribute("aria-busy");
+					}
+				});
+			}
+		}
+
+		function showStatus(message) {
+			document.querySelectorAll("[data-use-template]").forEach((button) => {
+				if (!(button instanceof HTMLElement)) return;
+				button.setAttribute("data-status", message);
+			});
+		}
+
+		function handleButtonClick(event) {
+			const button = event.currentTarget;
+			if (!(button instanceof HTMLElement)) return;
+			if (state.isRedirecting) return;
+
+			const templateSlug = button.dataset.templateSlug || "";
+			const locale = button.dataset.templateLocale || "en";
+			const returnPath = button.dataset.returnPath || "/";
+
+			if (state.authenticated) {
+				startRedirect({ templateSlug, locale, returnPath });
+				return;
+			}
+
+			currentContext = { templateSlug, locale, returnPath };
+			hideError();
+			if (emailInput instanceof HTMLInputElement) {
+				emailInput.value = "";
+				emailInput.focus();
+			}
+			modalElement.classList.add("is-visible");
+		}
+
+		document
+			.querySelectorAll("[data-use-template]")
+			.forEach((button) => button.addEventListener("click", handleButtonClick));
+
+		refreshSession();
+	})();
+</script>
 
 <style>
 	.template-card {
+		display: flex;
+		flex-direction: column;
 		border: 1px solid #e5e5e5;
 		border-radius: 0.5rem;
 		overflow: hidden;
@@ -41,7 +296,7 @@ const href = getRelativeLocaleUrl(locale, `library/${localizedSlug}`);
 		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 	}
 
-	.template-card a {
+	.template-card .template-link {
 		display: block;
 		background-color: white;
 		height: 100%;
@@ -70,5 +325,170 @@ const href = getRelativeLocaleUrl(locale, `library/${localizedSlug}`);
 		font-size: 0.875rem;
 		color: #4b5563;
 		margin: 0;
+	}
+
+	.actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1rem;
+		background: #f9fafb;
+		border-top: 1px solid #e5e7eb;
+	}
+
+	.use-template-button {
+		appearance: none;
+		border: none;
+		border-radius: 0.5rem;
+		background: linear-gradient(135deg, #2563eb, #1d4ed8);
+		color: white;
+		font-weight: 600;
+		padding: 0.75rem 1.25rem;
+		cursor: pointer;
+		transition:
+			transform 0.1s ease,
+			box-shadow 0.2s ease;
+		font-size: 0.95rem;
+	}
+
+	.use-template-button:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+	}
+
+	.use-template-button:active {
+		transform: translateY(0);
+		box-shadow: none;
+	}
+
+	.use-template-button[disabled] {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	.use-template-button[data-loading]::after {
+		content: "";
+		margin-inline-start: 0.5rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 9999px;
+		border: 2px solid rgba(255, 255, 255, 0.7);
+		border-right-color: transparent;
+		display: inline-block;
+		animation: use-template-spin 0.75s linear infinite;
+	}
+
+	@keyframes use-template-spin {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+
+	.session-indicator {
+		font-size: 0.8rem;
+		color: #4b5563;
+	}
+
+	.session-indicator-label {
+		font-weight: 600;
+		margin-inline-end: 0.25rem;
+	}
+
+	:global(.use-template-modal) {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		z-index: 1000;
+	}
+
+	:global(.use-template-modal.is-visible) {
+		display: flex;
+	}
+
+	:global(.use-template-modal__backdrop) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: rgba(15, 23, 42, 0.45);
+	}
+
+	:global(.use-template-modal__dialog) {
+		position: relative;
+		background: white;
+		width: min(90%, 420px);
+		border-radius: 0.75rem;
+		padding: 1.75rem;
+		box-shadow: 0 20px 30px -15px rgba(15, 23, 42, 0.4);
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	:global(.use-template-modal__close) {
+		position: absolute;
+		top: 0.75rem;
+		inline-end: 0.75rem;
+		border: none;
+		background: transparent;
+		font-size: 1.4rem;
+		cursor: pointer;
+		color: #6b7280;
+	}
+
+	:global(.use-template-modal__form label) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		font-size: 0.95rem;
+		color: #1f2937;
+	}
+
+	:global(.use-template-modal__form input) {
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.5rem;
+		border: 1px solid #d1d5db;
+		font-size: 1rem;
+	}
+
+	:global(.use-template-modal__actions) {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: flex-end;
+		margin-top: 1rem;
+	}
+
+	:global(.use-template-modal__submit) {
+		background: linear-gradient(135deg, #2563eb, #1d4ed8);
+		color: white;
+		border: none;
+		border-radius: 0.5rem;
+		padding: 0.6rem 1.1rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	:global(.use-template-modal__cancel) {
+		border: none;
+		background: #e5e7eb;
+		color: #1f2937;
+		border-radius: 0.5rem;
+		padding: 0.6rem 1.1rem;
+		cursor: pointer;
+	}
+
+	:global(.use-template-modal__error) {
+		color: #b91c1c;
+		font-size: 0.85rem;
+		margin: 0.5rem 0 0;
 	}
 </style>

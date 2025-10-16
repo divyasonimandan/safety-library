@@ -1,6 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 
+export const prerender = true;
+
 const target = getRelativeLocaleUrl("en", "library");
 
 return Astro.redirect(target);
