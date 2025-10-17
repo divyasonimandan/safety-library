@@ -21,9 +21,149 @@ const libraryHref = getRelativeLocaleUrl(locale, "library");
 		<p>
 			{t("hero.subtitle")}
 		</p>
-		<a href={libraryHref} class="cta-button"> {t("hero.button")} </a>
+		<div class="cta-row">
+			<a href={libraryHref} class="cta-button">{t("hero.button")}</a>
+			<button type="button" class="signin-button" data-auth-open>
+				{t("hero.sign_in_button")}
+			</button>
+		</div>
+	</div>
+	<div class="auth-modal" data-auth-modal hidden aria-hidden="true">
+		<div class="auth-modal__overlay" data-auth-overlay></div>
+		<div
+			class="auth-modal__content"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="hero-auth-title"
+		>
+			<button
+				type="button"
+				class="auth-close"
+				data-auth-close
+				aria-label={t("hero.auth.close_button")}
+			>
+				<span aria-hidden="true">×</span>
+			</button>
+			<h2 id="hero-auth-title">{t("hero.auth.title")}</h2>
+			<form class="auth-form" id="hero-login-form" novalidate>
+				<label class="field">
+					<span>{t("hero.auth.email_label")}</span>
+					<input
+						type="email"
+						name="email"
+						autocomplete="email"
+						placeholder={t("hero.auth.email_placeholder")}
+						required
+					/>
+				</label>
+				<label class="field">
+					<span>{t("hero.auth.password_label")}</span>
+					<input
+						type="password"
+						name="password"
+						autocomplete="current-password"
+						placeholder={t("hero.auth.password_placeholder")}
+						required
+					/>
+				</label>
+				<button type="button" class="login-submit" data-auth-action="login">
+					{t("hero.auth.login_button")}
+				</button>
+			</form>
+			<div class="signup-row">
+				<span>{t("hero.auth.signup_hint")}</span>
+				<a
+					href="#"
+					target="_blank"
+					rel="noopener"
+					class="signup-link"
+					data-auth-action="signup"
+				>
+					{t("hero.auth.signup_button")}
+				</a>
+			</div>
+		</div>
 	</div>
 </section>
+
+<script is:inline>
+	document.addEventListener("DOMContentLoaded", () => {
+		const modal = document.querySelector("[data-auth-modal]");
+		if (!modal) return;
+		const openButtons = document.querySelectorAll("[data-auth-open]");
+		const overlay = modal.querySelector("[data-auth-overlay]");
+		const closeButtons = modal.querySelectorAll("[data-auth-close]");
+		const focusableSelectors =
+			"button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+		let previouslyFocused = null;
+
+		const focusFirstField = () => {
+			const emailField = modal.querySelector("input[name='email']");
+			requestAnimationFrame(() => emailField?.focus());
+		};
+
+		const trapFocus = (event) => {
+			if (event.key !== "Tab" || modal.hidden) return;
+			const focusable = modal.querySelectorAll(focusableSelectors);
+			if (focusable.length === 0) return;
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+				return;
+			}
+			if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+
+		const openModal = () => {
+			if (!modal.hidden) return;
+			previouslyFocused = document.activeElement;
+			modal.hidden = false;
+			modal.setAttribute("aria-hidden", "false");
+			document.body.classList.add("modal-open");
+			modal.classList.add("is-open");
+			focusFirstField();
+		};
+
+		const closeModal = () => {
+			if (modal.hidden) return;
+			modal.classList.remove("is-open");
+			modal.setAttribute("aria-hidden", "true");
+			document.body.classList.remove("modal-open");
+			modal.hidden = true;
+			if (previouslyFocused && previouslyFocused.focus) {
+				previouslyFocused.focus();
+			}
+		};
+
+		openButtons.forEach((button) =>
+			button.addEventListener("click", (event) => {
+				event.preventDefault();
+				openModal();
+			})
+		);
+
+		closeButtons.forEach((button) =>
+			button.addEventListener("click", (event) => {
+				event.preventDefault();
+				closeModal();
+			})
+		);
+
+		overlay?.addEventListener("click", () => closeModal());
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && !modal.hidden) {
+				closeModal();
+			}
+			trapFocus(event);
+		});
+	});
+</script>
 
 <style>
 	.hero {
@@ -63,5 +203,192 @@ const libraryHref = getRelativeLocaleUrl(locale, "library");
 
 	.cta-button:hover {
 		background-color: #1e4bc7;
+	}
+
+	.cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+		margin-bottom: 0;
+	}
+
+	.signin-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1rem 1.5rem;
+		border-radius: 0.5rem;
+		border: 1px solid rgba(49, 95, 193, 0.5);
+		background: white;
+		color: #315fc1;
+		font-weight: 600;
+		font-size: 1rem;
+		cursor: pointer;
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease,
+			border-color 0.3s ease;
+	}
+
+	.signin-button:hover {
+		background: rgba(49, 95, 193, 0.08);
+		border-color: #315fc1;
+	}
+
+	.auth-modal {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem;
+		z-index: 50;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.25s ease;
+	}
+
+	.auth-modal.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.auth-modal[hidden] {
+		display: none;
+	}
+
+	.auth-modal__overlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(17, 24, 39, 0.45);
+		backdrop-filter: blur(2px);
+	}
+
+	.auth-modal__content {
+		position: relative;
+		width: min(100%, 420px);
+		background: white;
+		border-radius: 0.75rem;
+		padding: 2rem;
+		text-align: left;
+		box-shadow: 0 30px 65px -35px rgba(17, 24, 39, 0.65);
+		z-index: 1;
+	}
+
+	.auth-modal__content h2 {
+		font-size: 1.5rem;
+		margin-bottom: 1.5rem;
+		color: #1f2937;
+	}
+
+	.auth-close {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		border: none;
+		background: transparent;
+		font-size: 1.5rem;
+		line-height: 1;
+		color: #6b7280;
+		cursor: pointer;
+		padding: 0.25rem;
+		border-radius: 0.5rem;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.auth-close:hover {
+		background-color: rgba(31, 41, 55, 0.08);
+		color: #111827;
+	}
+
+	.auth-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.field span {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: #374151;
+	}
+
+	.field input {
+		padding: 0.85rem 1rem;
+		border: 1px solid #d1d5db;
+		border-radius: 0.6rem;
+		font-size: 1rem;
+		transition:
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.field input:focus {
+		border-color: #315fc1;
+		box-shadow: 0 0 0 3px rgba(49, 95, 193, 0.2);
+		outline: none;
+	}
+
+	.login-submit {
+		padding: 0.9rem 1.2rem;
+		border-radius: 0.6rem;
+		border: none;
+		background: #315fc1;
+		color: #fff;
+		font-weight: 600;
+		font-size: 1rem;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+	}
+
+	.login-submit:hover {
+		background: #1e4bc7;
+	}
+
+	.signup-row {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		font-size: 0.95rem;
+		color: #4b5563;
+	}
+
+	.signup-link {
+		color: #315fc1;
+		font-weight: 600;
+	}
+
+	.signup-link:hover {
+		text-decoration: underline;
+	}
+
+	body.modal-open {
+		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.container {
+			max-width: 960px;
+		}
+
+		.auth-modal__content {
+			padding: 2.5rem 3rem;
+		}
+
+		.auth-modal__content h2 {
+			font-size: 1.75rem;
+		}
 	}
 </style>

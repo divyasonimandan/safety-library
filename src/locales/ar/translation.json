@@ -2,7 +2,19 @@
 	"hero": {
 		"title": "اعثر على قائمة المراجعة المثالية، على الفور",
 		"subtitle": "تصفح مكتبتنا التي تضم قوالب تم فحصها بواسطة متخصصين لأي صناعة. جاهزة للاستخدام، مجانية إلى الأبد.",
-		"button": "تصفح القوالب"
+		"button": "ابدأ مجانًا",
+		"sign_in_button": "تسجيل الدخول",
+		"auth": {
+			"title": "ادخل إلى حسابك",
+			"email_label": "البريد الإلكتروني",
+			"email_placeholder": "you@example.com",
+			"password_label": "كلمة المرور",
+			"password_placeholder": "••••••••",
+			"login_button": "تسجيل الدخول",
+			"signup_hint": "هل أنت جديد؟",
+			"signup_button": "إنشاء حساب",
+			"close_button": "إغلاق"
+		}
 	},
 	"nav": {
 		"home": "الرئيسية",

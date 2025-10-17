@@ -2,7 +2,19 @@
 	"hero": {
 		"title": "Encuentra la Lista de Verificación Perfecta, al Instante",
 		"subtitle": "Navega por nuestra biblioteca de plantillas revisadas por profesionales para cualquier industria. Listas para usar, gratis para siempre.",
-		"button": "Explorar Plantillas"
+		"button": "Empieza gratis",
+		"sign_in_button": "Iniciar sesión",
+		"auth": {
+			"title": "Accede a tu cuenta",
+			"email_label": "Correo electrónico",
+			"email_placeholder": "tu@ejemplo.com",
+			"password_label": "Contraseña",
+			"password_placeholder": "••••••••",
+			"login_button": "Iniciar sesión",
+			"signup_hint": "¿Nuevo aquí?",
+			"signup_button": "Crear cuenta",
+			"close_button": "Cerrar"
+		}
 	},
 	"nav": {
 		"home": "Inicio",

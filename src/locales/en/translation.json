@@ -2,7 +2,19 @@
 	"hero": {
 		"title": "Find the Perfect Checklist, Instantly",
 		"subtitle": "Browse our library of professionally-vetted templates for any industry. Ready to use, free forever.",
-		"button": "Browse Templates"
+		"button": "Get Started Free",
+		"sign_in_button": "Sign In",
+		"auth": {
+			"title": "Access your account",
+			"email_label": "Email",
+			"email_placeholder": "you@example.com",
+			"password_label": "Password",
+			"password_placeholder": "••••••••",
+			"login_button": "Log in",
+			"signup_hint": "New here?",
+			"signup_button": "Create an account",
+			"close_button": "Close"
+		}
 	},
 	"nav": {
 		"home": "Home",
