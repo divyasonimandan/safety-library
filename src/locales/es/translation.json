@@ -33,6 +33,7 @@
 	"library": {
 		"title": "Biblioteca de Plantillas",
 		"subtitle": "Explora todas nuestras plantillas disponibles.",
+		"use_button": "Usar plantilla",
 		"category": "Categoría",
 		"empty": "Todavía no hay plantillas disponibles en este idioma."
 	}

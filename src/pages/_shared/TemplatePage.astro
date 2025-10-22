@@ -13,6 +13,8 @@ const { locale: inputLocale, baseSlug } = Astro.props as Props;
 const locale = isLocale(inputLocale) ? inputLocale : DEFAULT_LOCALE;
 const t = createT(locale);
 const entry = await getLocalizedTemplateBySlug(locale, baseSlug);
+const signupHref =
+	import.meta.env.PUBLIC_SIGNUP_URL ?? "https://app.safetyculture.com/signup";
 
 if (!entry) {
 	throw new Error("Template not found");
@@ -31,8 +33,41 @@ const { Content } = await entry.render();
 		<article>
 			<h1>{entry.data.title}</h1>
 			<p><em>{t("library.category")}: {entry.data.category}</em></p>
+			<div class="template-actions">
+				<a
+					href={signupHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="use-template-button"
+				>
+					{t("library.use_button", "Use Template")}
+				</a>
+			</div>
 			<hr />
 			<Content />
 		</article>
 	</main>
 </Layout>
+
+<style>
+	.template-actions {
+		margin: 1.5rem 0;
+	}
+
+	.use-template-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.75rem 1.25rem;
+		border-radius: 0.5rem;
+		background-color: #315fc1;
+		color: #fff;
+		text-decoration: none;
+		font-weight: 500;
+		transition: background-color 0.3s ease;
+	}
+
+	.use-template-button:hover {
+		background-color: #1e4bc7;
+	}
+</style>

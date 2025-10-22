@@ -33,6 +33,7 @@
 	"library": {
 		"title": "Template Library",
 		"subtitle": "Browse all our available templates.",
+		"use_button": "Use Template",
 		"category": "Category",
 		"empty": "No templates are available in this language yet."
 	}
