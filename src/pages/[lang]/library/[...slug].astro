@@ -1,18 +1,26 @@
 ---
 import TemplatePage from "../../_shared/TemplatePage.astro";
 import { getAvailableTemplateBaseSlugs } from "../../../i18n/content";
+import {
+	SUPPORTED_LOCALES,
+	DEFAULT_LOCALE,
+	isLocale,
+} from "../../../i18n/config";
 
 export async function getStaticPaths() {
 	const baseSlugs = await getAvailableTemplateBaseSlugs();
 
-	return baseSlugs.map((base) => ({
-		params: { slug: base },
-	}));
+	return SUPPORTED_LOCALES.flatMap((lang) =>
+		baseSlugs.map((base) => ({
+			params: { lang, slug: base },
+		}))
+	);
 }
 
 const slugParam = Astro.params.slug ?? "";
 const baseSlug = Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
-const locale = Astro.currentLocale || "ar";
+const maybeLocale = Astro.currentLocale || Astro.params.lang;
+const locale = isLocale(maybeLocale) ? maybeLocale : DEFAULT_LOCALE;
 ---
 
 <TemplatePage locale={locale} baseSlug={baseSlug} />

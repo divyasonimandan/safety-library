@@ -1,0 +1,15 @@
+---
+import HomePage from "../_shared/HomePage.astro";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, isLocale } from "../../i18n/config";
+
+export function getStaticPaths() {
+	return SUPPORTED_LOCALES.map((lang) => ({
+		params: { lang },
+	}));
+}
+
+const maybeLocale = Astro.currentLocale || Astro.params.lang;
+const locale = isLocale(maybeLocale) ? maybeLocale : DEFAULT_LOCALE;
+---
+
+<HomePage locale={locale} />
