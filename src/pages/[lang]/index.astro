@@ -1,6 +1,15 @@
 ---
-import HomePage from "../_shared/HomePage.astro";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, isLocale } from "../../i18n/config";
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import Features from "../../components/Features.astro";
+import Search from "../../components/Search.astro";
+import { createT } from "../../i18n/translate";
+import {
+	DEFAULT_LOCALE,
+	SUPPORTED_LOCALES,
+	isLocale,
+	direction,
+} from "../../i18n/config";
 
 export function getStaticPaths() {
 	return SUPPORTED_LOCALES.map((lang) => ({
@@ -10,6 +19,16 @@ export function getStaticPaths() {
 
 const maybeLocale = Astro.currentLocale || Astro.params.lang;
 const locale = isLocale(maybeLocale) ? maybeLocale : DEFAULT_LOCALE;
+const t = createT(locale);
 ---
 
-<HomePage locale={locale} />
+<Layout
+	title={t("page.title")}
+	description={t("page.description")}
+	lang={locale}
+	dir={direction(locale)}
+>
+	<Hero t={t} lang={locale} />
+	<Search />
+	<Features t={t} />
+</Layout>

@@ -1,10 +1,14 @@
 ---
-import LibraryPage from "../../_shared/LibraryPage.astro";
+import Layout from "../../../layouts/Layout.astro";
+import TemplateCard from "../../../components/TemplateCard.astro";
+import { createT } from "../../../i18n/translate";
 import {
 	DEFAULT_LOCALE,
 	SUPPORTED_LOCALES,
 	isLocale,
+	direction,
 } from "../../../i18n/config";
+import { getLocalizedTemplates } from "../../../i18n/content";
 
 export function getStaticPaths() {
 	return SUPPORTED_LOCALES.map((lang) => ({
@@ -14,6 +18,68 @@ export function getStaticPaths() {
 
 const maybeLocale = Astro.currentLocale || Astro.params.lang;
 const locale = isLocale(maybeLocale) ? maybeLocale : DEFAULT_LOCALE;
+const t = createT(locale);
+const templates = await getLocalizedTemplates(locale);
 ---
 
-<LibraryPage locale={locale} />
+<Layout
+	title={t("library.title")}
+	description={t("page.description")}
+	lang={locale}
+	dir={direction(locale)}
+>
+	<section class="library-page">
+		<header class="header">
+			<h1>{t("library.title")}</h1>
+			<p>{t("library.subtitle")}</p>
+		</header>
+
+		{
+			templates.length === 0 ? (
+				<p class="empty">{t("library.empty")}</p>
+			) : (
+				<div class="template-grid">
+					{templates.map((template) => (
+						<TemplateCard template={template} lang={locale} />
+					))}
+				</div>
+			)
+		}
+	</section>
+</Layout>
+
+<style>
+	.library-page {
+		padding: 2rem 1rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.header {
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.header h1 {
+		font-size: 2.5rem;
+		color: #1f2937;
+		margin-bottom: 0.5rem;
+	}
+
+	.header p {
+		font-size: 1.25rem;
+		color: #4b5563;
+	}
+
+	.template-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 2rem;
+	}
+
+	.empty {
+		text-align: center;
+		font-size: 1.1rem;
+		color: #4b5563;
+	}
+</style>
