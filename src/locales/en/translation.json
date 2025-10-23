@@ -6,8 +6,7 @@
 	},
 	"nav": {
 		"home": "Home",
-		"library": "Template Library",
-		"change_language": "Language"
+		"library": "Template Library"
 	},
 	"page": {
 		"title": "Template Library Homepage",

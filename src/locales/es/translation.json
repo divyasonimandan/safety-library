@@ -6,8 +6,7 @@
 	},
 	"nav": {
 		"home": "Inicio",
-		"library": "Biblioteca de Plantillas",
-		"change_language": "Idioma"
+		"library": "Biblioteca de Plantillas"
 	},
 	"page": {
 		"title": "Página de Inicio de la Biblioteca de Plantillas",
