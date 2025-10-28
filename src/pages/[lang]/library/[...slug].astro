@@ -74,20 +74,36 @@ const { Content } = await entry.render();
 
 <script is:inline>
 	(function () {
-		const button = document.getElementById("${buttonId}");
-		if (!button) return;
-		const dataset = button.dataset;
-		const eventName = dataset.plausibleEventName;
-		button.addEventListener("click", () => {
-			if (!window.plausible || !eventName) return;
-			window.plausible(eventName, {
-				props: {
-					locale: dataset.locale,
-					templateSlug: dataset.templateSlug,
-					templateTitle: dataset.templateTitle,
-				},
+		function attachPlausibleHandler() {
+			const button = document.querySelector(
+				".use-template-button[data-plausible-event-name]"
+			);
+			if (!button || button.dataset.plausibleBound === "true") return;
+			button.dataset.plausibleBound = "true";
+			const dataset = button.dataset;
+			const eventName = dataset.plausibleEventName;
+			button.addEventListener("click", () => {
+				if (!window.plausible || !eventName) return;
+				window.plausible(eventName, {
+					props: {
+						locale: dataset.locale,
+						templateSlug: dataset.templateSlug,
+						templateTitle: dataset.templateTitle,
+					},
+				});
 			});
-		});
+		}
+
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", attachPlausibleHandler, {
+				once: true,
+			});
+		} else {
+			attachPlausibleHandler();
+		}
+
+		document.addEventListener("astro:after-swap", attachPlausibleHandler);
+		document.addEventListener("astro:page-load", attachPlausibleHandler);
 	})();
 </script>
 
