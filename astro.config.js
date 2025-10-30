@@ -11,7 +11,7 @@ export default defineConfig({
 	],
 	i18n: {
 		defaultLocale: "en",
-		locales: ["en", "es", "ar"],
+		locales: ["en", "en-in", "es", "es-mx", "ar", "ar-ae"],
 		routing: {
 			prefixDefaultLocale: true,
 		},

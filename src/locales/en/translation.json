@@ -6,7 +6,8 @@
 	},
 	"nav": {
 		"home": "Home",
-		"library": "Template Library"
+		"library": "Template Library",
+		"change_language": "Change language"
 	},
 	"page": {
 		"title": "Template Library Homepage",
@@ -37,4 +38,3 @@
 		"empty": "No templates are available in this language yet."
 	}
 }
-

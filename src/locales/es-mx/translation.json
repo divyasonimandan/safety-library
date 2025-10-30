@@ -1,0 +1,40 @@
+{
+	"hero": {
+		"title": "Encuentra la Lista Ideal para México",
+		"subtitle": "Plantillas pensadas para operaciones mexicanas, listas para descargar y sin costo.",
+		"button": "Ver plantillas mexicanas"
+	},
+	"nav": {
+		"home": "Inicio",
+		"library": "Biblioteca MX",
+		"change_language": "Cambiar idioma"
+	},
+	"page": {
+		"title": "Biblioteca de Plantillas para México",
+		"description": "Listas de verificación y formatos adaptados al contexto mexicano."
+	},
+	"features": {
+		"title": "¿Por qué usar la biblioteca MX?",
+		"cards": [
+			{
+				"title": "Normas Locales",
+				"text": "Cumple con estándares y regulaciones como NOM y lineamientos municipales."
+			},
+			{
+				"title": "Lenguaje Cercano",
+				"text": "Redacción pensada para equipos mexicanos, clara y directa."
+			},
+			{
+				"title": "Descarga Inmediata",
+				"text": "Obtén la plantilla en segundos y compártela con tu equipo sin registro."
+			}
+		]
+	},
+	"library": {
+		"title": "Biblioteca de Plantillas MX",
+		"subtitle": "Explora las plantillas adaptadas a operaciones en México.",
+		"use_button": "Usar plantilla",
+		"category": "Categoría",
+		"empty": "Aún no hay plantillas disponibles para esta región."
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"hero": {
+		"title": "Find the Perfect Checklist for India",
+		"subtitle": "Discover templates aligned with Indian regulations and daily operations. Ready to use, free forever.",
+		"button": "Explore India Templates"
+	},
+	"nav": {
+		"home": "Home",
+		"library": "India Library",
+		"change_language": "Change language"
+	},
+	"page": {
+		"title": "India Template Library Homepage",
+		"description": "Safety and quality templates tailored for India."
+	},
+	"features": {
+		"title": "Why Use Our India Library?",
+		"cards": [
+			{
+				"title": "Local Compliance",
+				"text": "Access checklists created with Indian guidelines and regional standards in mind."
+			},
+			{
+				"title": "Everyday Practicality",
+				"text": "Use mobile-friendly templates your frontline teams can follow in busy environments."
+			},
+			{
+				"title": "Free and Shareable",
+				"text": "Download or duplicate any template instantly—no accounts or hidden costs."
+			}
+		]
+	},
+	"library": {
+		"title": "India Template Library",
+		"subtitle": "Browse India-ready versions of our most popular checklists.",
+		"use_button": "Use Template",
+		"category": "Category",
+		"empty": "No templates are available in this locale yet."
+	}
+}
