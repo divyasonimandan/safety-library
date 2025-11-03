@@ -4,6 +4,7 @@ description: "قائمة تحقق للموظفين للتأكد من أن الم
 category: "Retail"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## إجراءات الفتح الصباحية

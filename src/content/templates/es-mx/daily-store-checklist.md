@@ -4,6 +4,7 @@ description: "Pasos para garantizar que la tienda esté lista respetando normas 
 category: "Retail - México"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## Apertura matutina

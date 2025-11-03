@@ -4,6 +4,7 @@ description: "A daily checklist to ensure the kitchen is properly cleaned and sh
 category: "Hospitality"
 author: "Head Chef"
 coverImage: "/assets/commercial-kitchen.jpg"
+featured: false
 ---
 
 ## End of Day Cleaning Duties

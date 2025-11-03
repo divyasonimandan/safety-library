@@ -7,6 +7,7 @@ const templatesCollection = defineCollection({
 		category: z.string(),
 		author: z.string(),
 		coverImage: z.string(),
+		featured: z.boolean().optional(),
 	}),
 });
 

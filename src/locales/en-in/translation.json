@@ -33,6 +33,8 @@
 	"library": {
 		"title": "India Template Library",
 		"subtitle": "Browse India-ready versions of our most popular checklists.",
+		"featured_title": "Featured Templates",
+		"all_title": "All Templates",
 		"use_button": "Use Template",
 		"category": "Category",
 		"empty": "No templates are available in this locale yet."

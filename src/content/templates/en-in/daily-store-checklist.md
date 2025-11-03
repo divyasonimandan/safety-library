@@ -4,6 +4,7 @@ description: "A checklist to prepare Indian retail stores for opening with GST-r
 category: "Retail - India"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## Morning Opening Procedure

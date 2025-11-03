@@ -20,6 +20,9 @@ const maybeLocale = Astro.currentLocale || Astro.params.lang;
 const locale = isLocale(maybeLocale) ? maybeLocale : DEFAULT_LOCALE;
 const t = createT(locale);
 const templates = await getLocalizedTemplates(locale);
+const featuredTemplates = templates.filter(
+	(template) => template.data.featured
+);
 ---
 
 <Layout
@@ -38,11 +41,27 @@ const templates = await getLocalizedTemplates(locale);
 			templates.length === 0 ? (
 				<p class="empty">{t("library.empty")}</p>
 			) : (
-				<div class="template-grid">
-					{templates.map((template) => (
-						<TemplateCard template={template} lang={locale} />
-					))}
-				</div>
+				<>
+					{featuredTemplates.length > 0 && (
+						<section class="template-section">
+							<h2>{t("library.featured_title")}</h2>
+							<div class="template-grid">
+								{featuredTemplates.map((template) => (
+									<TemplateCard template={template} lang={locale} />
+								))}
+							</div>
+						</section>
+					)}
+
+					<section class="template-section">
+						<h2>{t("library.all_title")}</h2>
+						<div class="template-grid">
+							{templates.map((template) => (
+								<TemplateCard template={template} lang={locale} />
+							))}
+						</div>
+					</section>
+				</>
 			)
 		}
 	</section>
@@ -75,6 +94,17 @@ const templates = await getLocalizedTemplates(locale);
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 		gap: 2rem;
+	}
+
+	.template-section {
+		margin-bottom: 3rem;
+	}
+
+	.template-section h2 {
+		font-size: 1.75rem;
+		color: #1f2937;
+		margin-bottom: 1.5rem;
+		text-align: left;
 	}
 
 	.empty {

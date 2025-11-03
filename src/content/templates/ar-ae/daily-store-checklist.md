@@ -4,6 +4,7 @@ description: "خطوات لضمان جاهزية المتاجر في الإما�
 category: "Retail - UAE"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## إجراءات الفتح الصباحية

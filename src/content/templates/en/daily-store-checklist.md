@@ -4,6 +4,7 @@ description: "A checklist for employees to ensure the store is ready for opening
 category: "Retail"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## Morning Opening Procedure

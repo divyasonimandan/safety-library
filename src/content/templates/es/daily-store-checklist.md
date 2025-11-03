@@ -4,6 +4,7 @@ description: "Una lista de verificación para que los empleados se aseguren de q
 category: "Retail"
 author: "Divya"
 coverImage: "/assets/retail-store.jpg"
+featured: true
 ---
 
 ## Procedimiento de Apertura Matutina
