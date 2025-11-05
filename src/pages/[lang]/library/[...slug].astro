@@ -61,6 +61,8 @@ const { Content } = await entry.render();
 					data-plausible-event-name={plausibleEventName}
 					data-template-slug={baseSlug}
 					data-template-title={entry.data.title}
+					data-template-author={entry.data.author}
+					data-template-category={entry.data.category}
 					data-locale={locale}
 				>
 					{t("library.use_button", "Use Template")}
@@ -89,6 +91,8 @@ const { Content } = await entry.render();
 						locale: dataset.locale,
 						templateSlug: dataset.templateSlug,
 						templateTitle: dataset.templateTitle,
+						authorName: dataset.templateAuthor,
+						categoryName: dataset.templateCategory,
 					},
 				});
 			});
