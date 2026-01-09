@@ -1,46 +1,72 @@
-# Astro Starter Kit: Basics
+# Safety Library
 
-```sh
-npm create astro@latest -- --template basics
+A multilingual template library for workplace safety checklists and procedures. Built with Astro and Pagefind for fast, searchable access to safety resources.
+
+## Features
+
+- 🌍 **Multilingual support** — English, Spanish, and Arabic with regional variants (India, Mexico, UAE)
+- 🔍 **Full-text search** — Powered by Pagefind for instant, client-side search
+- 📝 **Markdown templates** — Easy-to-edit checklists and procedures
+- 🎨 **Responsive design** — Works on desktop and mobile
+
+## Supported Locales
+
+| Locale   | Language            |
+| :------- | :------------------ |
+| `en`     | English (Global)    |
+| `en-in`  | English (India)     |
+| `es`     | Spanish (Global)    |
+| `es-mx`  | Spanish (Mexico)    |
+| `ar`     | Arabic (Global)     |
+| `ar-ae`  | Arabic (UAE)        |
+
+## Project Structure
+
+```
+src/
+├── components/        # Astro components (Hero, Search, TemplateCard, etc.)
+├── content/
+│   └── templates/     # Markdown templates organized by locale
+│       ├── en/
+│       ├── es/
+│       └── ar/
+├── i18n/              # Internationalization config and utilities
+├── locales/           # UI translation JSON files
+├── layouts/           # Page layouts
+├── pages/             # Route pages
+└── styles/            # Global CSS
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Adding a New Template
 
-## 🚀 Project Structure
+1. Create a Markdown file in `src/content/templates/{locale}/`:
 
-Inside of your Astro project, you'll see the following folders and files:
+```markdown
+---
+title: "Your Template Title"
+description: "Brief description of the template"
+category: "Retail"
+author: "Your Name"
+coverImage: "/assets/your-image.jpg"
+featured: false
+---
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+Your template content here...
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+2. To support multiple languages, create the same file in each locale folder.
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Install dependencies                        |
+| `npm run dev`     | Start dev server at `localhost:4321`        |
+| `npm run build`   | Build for production and generate search index |
+| `npm run preview` | Preview the production build locally        |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Tech Stack
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Astro](https://astro.build) — Static site generator
+- [Pagefind](https://pagefind.app) — Static search library
+- [astro-icon](https://github.com/natemoo-re/astro-icon) — Icon integration
