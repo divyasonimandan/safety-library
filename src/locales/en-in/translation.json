@@ -1,42 +1,68 @@
 {
 	"hero": {
-		"title": "Find the Perfect Checklist for India",
-		"subtitle": "Discover templates aligned with Indian regulations and daily operations. Ready to use, free forever.",
-		"button": "Explore India Templates"
+		"title": "Find the Perfect Template for India",
+		"subtitle": "Browse templates tailored for Indian teams and workflows. Ready to use, free forever.",
+		"button": "Browse India Templates"
 	},
 	"nav": {
 		"home": "Home",
 		"library": "India Library",
+		"about": "About",
 		"change_language": "Change language"
 	},
 	"page": {
-		"title": "India Template Library Homepage",
-		"description": "Safety and quality templates tailored for India."
+		"title": "TemplateHub India — Free Templates for Teams",
+		"description": "A curated library of free, multilingual templates for productivity, business operations, events, and more — tailored for India."
 	},
 	"features": {
-		"title": "Why Use Our India Library?",
+		"title": "Why Use TemplateHub India?",
 		"cards": [
 			{
-				"title": "Local Compliance",
-				"text": "Access checklists created with Indian guidelines and regional standards in mind."
+				"icon": "📂",
+				"title": "Diverse Categories",
+				"text": "From project kickoffs and onboarding to event planning and personal checklists — find templates for every scenario."
 			},
 			{
-				"title": "Everyday Practicality",
-				"text": "Use mobile-friendly templates your frontline teams can follow in busy environments."
+				"icon": "🌍",
+				"title": "Multilingual & RTL",
+				"text": "Full i18n support with locale fallback chains. English, Spanish, Arabic — including right-to-left layouts."
 			},
 			{
-				"title": "Free and Shareable",
-				"text": "Download or duplicate any template instantly—no accounts or hidden costs."
+				"icon": "🔍",
+				"title": "Instant Search",
+				"text": "Client-side full-text search powered by Pagefind. Find what you need in milliseconds, no server required."
+			},
+			{
+				"icon": "🆓",
+				"title": "Free & Open",
+				"text": "Completely free to access with no sign-up. Built with Astro for blazing-fast static performance."
 			}
 		]
 	},
 	"library": {
 		"title": "India Template Library",
-		"subtitle": "Browse India-ready versions of our most popular checklists.",
-		"featured_title": "Featured Templates",
+		"subtitle": "Browse all available templates. Filter by category or search for what you need.",
+		"featured_title": "⭐ Featured Templates",
 		"all_title": "All Templates",
 		"use_button": "Use Template",
+		"download_button": "Copy to Clipboard",
 		"category": "Category",
-		"empty": "No templates are available in this locale yet."
+		"author": "Author",
+		"empty": "No templates are available in this locale yet.",
+		"filter_all": "All",
+		"back_to_library": "← Back to Library",
+		"related_title": "Related Templates",
+		"toc_title": "On This Page"
+	},
+	"about": {
+		"title": "About This Project",
+		"subtitle": "A technical deep-dive into the architecture behind TemplateHub."
+	},
+	"footer": {
+		"built_with": "Built with Astro, Pagefind & TypeScript",
+		"source": "View Source on GitHub"
+	},
+	"theme": {
+		"toggle": "Toggle theme"
 	}
 }

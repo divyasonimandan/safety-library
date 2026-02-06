@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b" />
+      <stop offset="100%" style="stop-color:#ef4444" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)" />
+  <!-- Confetti / celebration shapes -->
+  <g opacity="0.15" fill="#fff">
+    <rect x="100" y="60" width="16" height="40" rx="3" transform="rotate(25 108 80)" />
+    <rect x="200" y="90" width="16" height="40" rx="3" transform="rotate(-15 208 110)" />
+    <rect x="680" y="70" width="16" height="40" rx="3" transform="rotate(40 688 90)" />
+    <rect x="600" y="120" width="16" height="40" rx="3" transform="rotate(-30 608 140)" />
+    <circle cx="150" cy="180" r="10" />
+    <circle cx="350" cy="80" r="8" />
+    <circle cx="500" cy="100" r="12" />
+    <circle cx="700" cy="200" r="9" />
+    <circle cx="250" cy="250" r="7" />
+  </g>
+  <!-- Stage / podium shape -->
+  <g opacity="0.12" fill="#fff">
+    <polygon points="300,280 500,280 480,180 320,180" />
+    <rect x="340" y="140" width="120" height="40" rx="6" />
+  </g>
+  <!-- Star burst -->
+  <g transform="translate(580, 240)" opacity="0.18">
+    <polygon points="0,-35 8,-12 33,-12 14,4 21,28 0,14 -21,28 -14,4 -33,-12 -8,-12" fill="#fff" />
+  </g>
+  <!-- Category label -->
+  <text x="400" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#fff" opacity="0.9">Events</text>
+</svg>

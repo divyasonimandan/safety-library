@@ -1,42 +1,68 @@
 {
 	"hero": {
-		"title": "Encuentra la Lista Ideal para México",
-		"subtitle": "Plantillas pensadas para operaciones mexicanas, listas para descargar y sin costo.",
-		"button": "Ver plantillas mexicanas"
+		"title": "Encuentra la Plantilla Perfecta para México",
+		"subtitle": "Explora plantillas pensadas para equipos y flujos de trabajo mexicanos. Listas para usar, gratis para siempre.",
+		"button": "Explorar Plantillas MX"
 	},
 	"nav": {
 		"home": "Inicio",
 		"library": "Biblioteca MX",
+		"about": "Acerca de",
 		"change_language": "Cambiar idioma"
 	},
 	"page": {
-		"title": "Biblioteca de Plantillas para México",
-		"description": "Listas de verificación y formatos adaptados al contexto mexicano."
+		"title": "TemplateHub México — Plantillas Gratis para Equipos",
+		"description": "Una biblioteca curada de plantillas gratuitas y multilingües para productividad, operaciones empresariales, eventos y más — adaptada para México."
 	},
 	"features": {
-		"title": "¿Por qué usar la biblioteca MX?",
+		"title": "¿Por qué usar TemplateHub México?",
 		"cards": [
 			{
-				"title": "Normas Locales",
-				"text": "Cumple con estándares y regulaciones como NOM y lineamientos municipales."
+				"icon": "📂",
+				"title": "Categorías Diversas",
+				"text": "Desde lanzamientos de proyectos y onboarding hasta planificación de eventos y listas personales — plantillas para cada escenario."
 			},
 			{
-				"title": "Lenguaje Cercano",
-				"text": "Redacción pensada para equipos mexicanos, clara y directa."
+				"icon": "🌍",
+				"title": "Multilingüe y RTL",
+				"text": "Soporte completo de i18n con cadenas de respaldo por idioma. Inglés, español, árabe — incluyendo diseños de derecha a izquierda."
 			},
 			{
-				"title": "Descarga Inmediata",
-				"text": "Obtén la plantilla en segundos y compártela con tu equipo sin registro."
+				"icon": "🔍",
+				"title": "Búsqueda Instantánea",
+				"text": "Búsqueda de texto completo del lado del cliente con Pagefind. Encuentra lo que necesitas en milisegundos, sin servidor."
+			},
+			{
+				"icon": "🆓",
+				"title": "Gratis y Abierto",
+				"text": "Completamente gratis sin necesidad de registro. Construido con Astro para un rendimiento estático ultrarrápido."
 			}
 		]
 	},
 	"library": {
 		"title": "Biblioteca de Plantillas MX",
-		"subtitle": "Explora las plantillas adaptadas a operaciones en México.",
-		"featured_title": "Plantillas destacadas",
-		"all_title": "Todas las plantillas",
-		"use_button": "Usar plantilla",
+		"subtitle": "Explora todas las plantillas disponibles. Filtra por categoría o busca lo que necesitas.",
+		"featured_title": "⭐ Plantillas Destacadas",
+		"all_title": "Todas las Plantillas",
+		"use_button": "Usar Plantilla",
+		"download_button": "Copiar al Portapapeles",
 		"category": "Categoría",
-		"empty": "Aún no hay plantillas disponibles para esta región."
+		"author": "Autor",
+		"empty": "Aún no hay plantillas disponibles para esta región.",
+		"filter_all": "Todos",
+		"back_to_library": "← Volver a la Biblioteca",
+		"related_title": "Plantillas Relacionadas",
+		"toc_title": "En Esta Página"
+	},
+	"about": {
+		"title": "Acerca de Este Proyecto",
+		"subtitle": "Un análisis técnico detallado de la arquitectura detrás de TemplateHub."
+	},
+	"footer": {
+		"built_with": "Construido con Astro, Pagefind y TypeScript",
+		"source": "Ver Código en GitHub"
+	},
+	"theme": {
+		"toggle": "Cambiar tema"
 	}
 }

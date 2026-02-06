@@ -1,42 +1,68 @@
 {
 	"hero": {
-		"title": "Encuentra la Lista de Verificación Perfecta, al Instante",
-		"subtitle": "Navega por nuestra biblioteca de plantillas revisadas por profesionales para cualquier industria. Listas para usar, gratis para siempre.",
+		"title": "Encuentra la Plantilla Perfecta, al Instante",
+		"subtitle": "Explora nuestra biblioteca de plantillas profesionales para cualquier equipo o flujo de trabajo. Listas para usar, gratis para siempre.",
 		"button": "Explorar Plantillas"
 	},
 	"nav": {
 		"home": "Inicio",
 		"library": "Biblioteca de Plantillas",
+		"about": "Acerca de",
 		"change_language": "Cambiar idioma"
 	},
 	"page": {
-		"title": "Página de Inicio de la Biblioteca de Plantillas",
-		"description": "Una biblioteca de listas de verificación y plantillas de seguridad."
+		"title": "TemplateHub — Plantillas Gratis para Equipos",
+		"description": "Una biblioteca curada de plantillas gratuitas y multilingües para productividad, operaciones empresariales, eventos y más."
 	},
 	"features": {
-		"title": "¿Por qué usar nuestra biblioteca?",
+		"title": "¿Por qué usar TemplateHub?",
 		"cards": [
 			{
+				"icon": "📂",
 				"title": "Categorías Diversas",
-				"text": "Encuentra plantillas para cualquier industria, desde comercio minorista y hotelería hasta construcción y seguridad."
+				"text": "Desde lanzamientos de proyectos y onboarding hasta planificación de eventos y listas personales — plantillas para cada escenario."
 			},
 			{
-				"title": "Fácil de Usar",
-				"text": "Todas las plantillas están en un formato simple y legible que puedes usar de inmediato."
+				"icon": "🌍",
+				"title": "Multilingüe y RTL",
+				"text": "Soporte completo de i18n con cadenas de respaldo por idioma. Inglés, español, árabe — incluyendo diseños de derecha a izquierda."
 			},
 			{
-				"title": "Gratis y Accesible",
-				"text": "Acceso completamente gratuito, sin necesidad de registrarse. Simplemente navega y encuentra lo que necesitas."
+				"icon": "🔍",
+				"title": "Búsqueda Instantánea",
+				"text": "Búsqueda de texto completo del lado del cliente con Pagefind. Encuentra lo que necesitas en milisegundos, sin servidor."
+			},
+			{
+				"icon": "🆓",
+				"title": "Gratis y Abierto",
+				"text": "Completamente gratis sin necesidad de registro. Construido con Astro para un rendimiento estático ultrarrápido."
 			}
 		]
 	},
 	"library": {
 		"title": "Biblioteca de Plantillas",
-		"subtitle": "Explora todas nuestras plantillas disponibles.",
-		"featured_title": "Plantillas destacadas",
-		"all_title": "Todas las plantillas",
-		"use_button": "Usar plantilla",
+		"subtitle": "Explora todas las plantillas disponibles. Filtra por categoría o busca lo que necesitas.",
+		"featured_title": "⭐ Plantillas Destacadas",
+		"all_title": "Todas las Plantillas",
+		"use_button": "Usar Plantilla",
+		"download_button": "Copiar al Portapapeles",
 		"category": "Categoría",
-		"empty": "Todavía no hay plantillas disponibles en este idioma."
+		"author": "Autor",
+		"empty": "Todavía no hay plantillas disponibles en este idioma.",
+		"filter_all": "Todos",
+		"back_to_library": "← Volver a la Biblioteca",
+		"related_title": "Plantillas Relacionadas",
+		"toc_title": "En Esta Página"
+	},
+	"about": {
+		"title": "Acerca de Este Proyecto",
+		"subtitle": "Un análisis técnico detallado de la arquitectura detrás de TemplateHub."
+	},
+	"footer": {
+		"built_with": "Construido con Astro, Pagefind y TypeScript",
+		"source": "Ver Código en GitHub"
+	},
+	"theme": {
+		"toggle": "Cambiar tema"
 	}
 }

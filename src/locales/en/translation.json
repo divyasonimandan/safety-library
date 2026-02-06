@@ -1,42 +1,68 @@
 {
 	"hero": {
-		"title": "Find the Perfect Checklist, Instantly",
-		"subtitle": "Browse our library of professionally-vetted templates for any industry. Ready to use, free forever.",
+		"title": "Find the Perfect Template, Instantly",
+		"subtitle": "Browse our curated library of professionally-crafted templates for any team or workflow. Ready to use, free forever.",
 		"button": "Browse Templates"
 	},
 	"nav": {
 		"home": "Home",
 		"library": "Template Library",
+		"about": "About",
 		"change_language": "Change language"
 	},
 	"page": {
-		"title": "Template Library Homepage",
-		"description": "A library of safety checklists and templates."
+		"title": "TemplateHub — Free Templates for Teams",
+		"description": "A curated library of free, multilingual templates for productivity, business operations, events, and more."
 	},
 	"features": {
-		"title": "Why Use Our Library?",
+		"title": "Why Use TemplateHub?",
 		"cards": [
 			{
+				"icon": "📂",
 				"title": "Diverse Categories",
-				"text": "Find templates for any industry, from retail and hospitality to construction and safety."
+				"text": "From project kickoffs and onboarding to event planning and personal checklists — find templates for every scenario."
 			},
 			{
-				"title": "Easy to Use",
-				"text": "All templates are in a simple, readable format that you can use immediately."
+				"icon": "🌍",
+				"title": "Multilingual & RTL",
+				"text": "Full i18n support with locale fallback chains. English, Spanish, Arabic — including right-to-left layouts."
 			},
 			{
-				"title": "Free and Accessible",
-				"text": "Completely free to access, with no sign-up required. Just browse and find what you need."
+				"icon": "🔍",
+				"title": "Instant Search",
+				"text": "Client-side full-text search powered by Pagefind. Find what you need in milliseconds, no server required."
+			},
+			{
+				"icon": "🆓",
+				"title": "Free & Open",
+				"text": "Completely free to access with no sign-up. Built with Astro for blazing-fast static performance."
 			}
 		]
 	},
 	"library": {
 		"title": "Template Library",
-		"subtitle": "Browse all our available templates.",
-		"featured_title": "Featured Templates",
+		"subtitle": "Browse all available templates. Filter by category or search for what you need.",
+		"featured_title": "⭐ Featured Templates",
 		"all_title": "All Templates",
 		"use_button": "Use Template",
+		"download_button": "Copy to Clipboard",
 		"category": "Category",
-		"empty": "No templates are available in this language yet."
+		"author": "Author",
+		"empty": "No templates are available in this language yet.",
+		"filter_all": "All",
+		"back_to_library": "← Back to Library",
+		"related_title": "Related Templates",
+		"toc_title": "On This Page"
+	},
+	"about": {
+		"title": "About This Project",
+		"subtitle": "A technical deep-dive into the architecture behind TemplateHub."
+	},
+	"footer": {
+		"built_with": "Built with Astro, Pagefind & TypeScript",
+		"source": "View Source on GitHub"
+	},
+	"theme": {
+		"toggle": "Toggle theme"
 	}
 }
